@@ -1,0 +1,47 @@
+media:
+  input: audio
+  output: /audio
+
+content:
+  - name: songs
+    label: Songs
+    type: file
+    path: songs.json
+    fields:
+      - name: entries
+        label: Entries
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: date }
+          - { name: title, label: Song title, type: string, required: true }
+          - { name: artist, label: Artist (helps iTunes find it), type: string }
+          - { name: note, label: Note, type: text }
+          - { name: audio, label: Own audio file (optional, leave empty to use iTunes preview), type: file }
+
+  - name: posts
+    label: Poems & quotes
+    type: file
+    path: posts.json
+    fields:
+      - name: posts
+        label: Posts
+        type: object
+        list: true
+        fields:
+          - { name: id, label: ID (optional, any unique text), type: string }
+          - name: type
+            label: Type
+            type: select
+            options: { values: [poem, quote] }
+            required: true
+          - { name: body, label: Body, type: text, required: true }
+          - name: song
+            label: Dedicated song (optional)
+            type: object
+            fields:
+              - { name: title, label: Song title, type: string }
+              - { name: artist, label: Artist, type: string }
+              - { name: url, label: Link to the song (YouTube / Spotify / etc.), type: string }
+              - { name: audio, label: Own audio file (optional, leave empty to use iTunes preview), type: file }
+          - { name: created, label: Date (controls date shown + sort order), type: date }
