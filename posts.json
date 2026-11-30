@@ -1,11 +1,13 @@
 {
   "posts": [
     {
-      "id": "what",
       "type": "quote",
-      "title": "NewJeans ",
-      "body": "Testing 25",
-      "created": 215161
+      "body": "maybe a lifetime was never meant to be measured by how long someone stays, but by how deeply they change the person you become after they leave. some people are only meant to be a chapter, yet somehow, they leave enough of themselves in you to last a lifetime",
+      "song": {
+        "title": "Lifetime",
+        "artist": "Ben&Ben"
+      },
+      "created": "2026-11-30"
     }
   ]
 }
