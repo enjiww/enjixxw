@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>enji · writings</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f2ec; --panel:#fbfaf6; --wash:#e6eaeb; --line:#c5d1dd; --ink:#24405f; --soft:#3f5f82;
+    --muted:#6a859e; --blue:#4a6d94; --pale:#99aec1; --shadow:#3f5f8222;
+  }
+  :root[data-theme="purple"]{
+    --bg:#0d0520; --panel:#1a0b3d; --wash:#2a1260; --line:#5b2fb8; --ink:#f1e6ff; --soft:#cdb4ff;
+    --muted:#a58aee; --blue:#b57bff; --pale:#7b3fe0; --shadow:#7b2ff755;
+  }
+  *{box-sizing:border-box}
+  html{overflow-x:hidden}
+  body{
+    margin:0; min-height:100vh; padding:5vh 16px 80px; overflow-x:clip;
+    background:var(--bg); color:var(--ink); font:400 16px/1.6 "DM Sans",system-ui,sans-serif;
+    transition:background-color .6s,color .4s;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(ellipse 50% 40% at 15% 10%,#99aec166,transparent),
+      radial-gradient(ellipse 45% 35% at 90% 55%,#b5c5d588,transparent),
+      radial-gradient(ellipse 55% 40% at 20% 100%,#6a859e44,transparent);
+    transition:opacity .8s;
+  }
+  :root[data-theme="purple"] body::before{
+    background:
+      radial-gradient(ellipse 55% 45% at 12% 8%,#7b2ff777,transparent),
+      radial-gradient(ellipse 50% 40% at 92% 55%,#a855f755,transparent),
+      radial-gradient(ellipse 60% 45% at 18% 100%,#5b21b6aa,transparent);
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--blue)}
+
+  .wrap{max-width:860px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--line);
+    border-radius:999px;background:var(--panel);color:var(--soft);text-decoration:none;
+    font:12px/1.4 "Space Mono",monospace;transition:border-color .2s,transform .1s;
+  }
+  .pill:hover{border-color:var(--blue);color:var(--ink)}
+  .pill:active{transform:scale(.97)}
+
+  header.hero{text-align:center;margin-bottom:30px}
+  .eyebrow{font:800 13px "Space Mono",monospace;letter-spacing:.25em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+  h1{margin:0;font:800 clamp(38px,8vw,64px)/1.05 Syne,sans-serif;letter-spacing:-.01em}
+  .sub{margin:10px 0 0;color:var(--muted);font-size:15px}
+
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs button,.sort{
+    padding:5px 15px;border:1px solid var(--line);border-radius:999px;background:transparent;
+    color:var(--soft);font:12px/1.4 "Space Mono",monospace;transition:all .2s;
+  }
+  .tabs button.on{border-color:var(--blue);color:var(--ink);background:var(--panel)}
+  .tabs button:hover,.sort:hover{border-color:var(--blue)}
+  .tabs .n{opacity:.6;margin-left:4px}
+  .right{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:200px}
+  .search{
+    flex:1;max-width:260px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    background:var(--panel);color:var(--ink);font:13px "DM Sans",sans-serif;outline:none;
+  }
+  .search:focus{border-color:var(--blue)}
+  .search::placeholder{color:var(--muted)}
+
+  .count{font:11px "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+
+  /* masonry via columns */
+  .grid{columns:2 320px;column-gap:16px}
+  .card{
+    break-inside:avoid;margin:0 0 16px;padding:20px 22px;border:1px solid var(--line);border-radius:22px;
+    background:var(--panel);cursor:pointer;position:relative;text-align:left;width:100%;display:block;
+    box-shadow:0 10px 30px -18px var(--shadow);
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+    animation:rise .5s both;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--blue);outline:none;box-shadow:0 16px 36px -16px var(--shadow)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .meta{display:flex;justify-content:space-between;gap:10px;font:11px/1.4 "Space Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .meta b{color:var(--blue);font-weight:400}
+  .ttl{margin:10px 0 8px;font:800 20px/1.25 Syne,sans-serif;overflow-wrap:anywhere}
+  .body{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
+  .card.poem .body{
+    font-size:15px;padding-left:14px;border-left:2px solid var(--pale);
+    display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card.quote{padding-top:20px}
+  .card.quote .meta{padding-left:34px;min-height:22px}
+  .card.quote::before{
+    content:"“";position:absolute;top:12px;left:20px;font:800 56px/.8 Syne,serif;color:var(--pale);opacity:.55;
+  }
+  .card.quote .body{
+    font:italic 400 19px/1.5 "DM Sans",sans-serif;color:var(--ink);
+    display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card .more{margin-top:10px;font:11px "Space Mono",monospace;color:var(--blue);letter-spacing:.1em}
+  .tag{margin-top:12px;font:12px/1.5 "Space Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+
+  .empty{
+    padding:42px 20px;border:1.5px dashed var(--line);border-radius:22px;text-align:center;color:var(--muted);
+    font:13px "Space Mono",monospace;
+  }
+
+  /* reader */
+  .reader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,14,24,.55);backdrop-filter:blur(6px);animation:fade .2s both}
+  .reader[hidden]{display:none}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{
+    width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px clamp(20px,5vw,40px) 26px;
+    border:1px solid var(--line);border-radius:28px;background:var(--panel);box-shadow:0 30px 80px -20px #000a;animation:pop .25s both;position:relative;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .sheet .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--soft)}
+  .sheet .x:hover{border-color:var(--blue);color:var(--ink)}
+  .sheet .ttl{font-size:clamp(24px,5vw,32px);margin:14px 0 18px;padding-right:30px}
+  .sheet .body{font-size:17px;line-height:1.85}
+  .sheet.poem .body{text-align:center;color:var(--ink)}
+  .sheet.quote .body{font:italic 400 clamp(21px,4.4vw,28px)/1.5 "DM Sans",sans-serif;color:var(--ink);text-align:center}
+  .sheet.quote .qm{display:block;text-align:center;font:800 70px/.6 Syne,serif;color:var(--pale);margin:20px 0 10px}
+  .orn{text-align:center;color:var(--pale);letter-spacing:.6em;margin:22px 0 4px;font-size:12px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+  .actions .pill{background:transparent}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .nav .pill[disabled]{opacity:.35;pointer-events:none}
+  .song{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;font:12px/1.5 "Space Mono",monospace;color:var(--muted)}
+  .play{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:10px}
+  .song.on .play{background:var(--ink);color:var(--panel)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--panel);font:12px "Space Mono",monospace;z-index:80;animation:fade .2s both}
+
+  @media (max-width:560px){
+    .right{justify-content:stretch}.search{max-width:none}
+    .grid{columns:1}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="pill" href="index.html">← back</a>
+    <button class="pill" id="theme" type="button" aria-label="toggle theme">◐ theme</button>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Enji</p>
+    <h1>Writings</h1>
+    <p class="sub">poems &amp; quotes, all in one place</p>
+  </header>
+
+  <div class="tools">
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="all" class="on">All<span class="n" id="nAll"></span></button>
+      <button type="button" data-f="poem">Poems<span class="n" id="nPoem"></span></button>
+      <button type="button" data-f="quote">Quotes<span class="n" id="nQuote"></span></button>
+    </div>
+    <div class="right">
+      <input class="search" id="q" type="search" placeholder="search…" aria-label="search writings" />
+      <button class="sort" id="sort" type="button">newest ↓</button>
+    </div>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="reader" id="reader" hidden>
+  <article class="sheet" id="sheet" role="dialog" aria-modal="true"></article>
+</div>
+
+<script>
+(() => {
+  const KEY = "enji_posts_v1";
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } };
+
+  /* theme */
+  const root = document.documentElement;
+  try { if (localStorage.getItem("enji_theme") === "purple") root.dataset.theme = "purple"; } catch (e) {}
+  $("#theme").addEventListener("click", () => {
+    const next = root.dataset.theme === "purple" ? "" : "purple";
+    if (next) root.dataset.theme = next; else delete root.dataset.theme;
+    try { localStorage.setItem("enji_theme", next); } catch (e) {}
+  });
+
+  /* data — same shape and cleaning as the main page */
+  const clean = (p) => {
+    if (!p || typeof p !== "object") return null;
+    if (p.type !== "poem" && p.type !== "quote") return null;
+    if (typeof p.body !== "string") return null;
+    const song = p.song && typeof p.song === "object" && typeof p.song.title === "string" && p.song.title
+      ? { title: p.song.title, artist: String(p.song.artist || ""), url: safeUrl(String(p.song.url || "")), audio: String(p.song.audio || "").replace(/^\//, "").trim() }
+      : null;
+    let created = Number(p.created);
+    if (!created && p.created) created = Date.parse(p.created);
+    return { id: String(p.id || ""), type: p.type, title: typeof p.title === "string" ? p.title : "", body: p.body, song, created: created || 0 };
+  };
+  let posts = [], filter = "all", desc = true, term = "", view = [];
+  const fmtDate = (t) => t ? new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
+
+  function counts() {
+    $("#nAll").textContent = posts.length ? " " + posts.length : "";
+    $("#nPoem").textContent = posts.length ? " " + posts.filter((p) => p.type === "poem").length : "";
+    $("#nQuote").textContent = posts.length ? " " + posts.filter((p) => p.type === "quote").length : "";
+  }
+
+  function render() {
+    const grid = $("#grid");
+    grid.textContent = "";
+    const t = term.trim().toLowerCase();
+    view = posts
+      .filter((p) => filter === "all" || p.type === filter)
+      .filter((p) => !t || (p.title + " " + p.body + " " + (p.song ? p.song.title + " " + p.song.artist : "")).toLowerCase().includes(t))
+      .sort((a, b) => desc ? b.created - a.created : a.created - b.created);
+    $("#count").textContent = view.length ? view.length + (view.length === 1 ? " piece" : " pieces") : "";
+    if (!view.length) {
+      const msg = !posts.length ? "nothing posted yet" : t ? "nothing matches “" + term.trim() + "”" : "no " + filter + "s yet";
+      grid.appendChild(el("div", "empty", msg));
+      return;
+    }
+    view.forEach((p, i) => {
+      const card = el("button", "card " + p.type);
+      card.type = "button";
+      card.style.animationDelay = Math.min(i, 12) * 35 + "ms";
+      const meta = el("div", "meta");
+      meta.appendChild(el("b", "", p.type));
+      meta.appendChild(el("span", "", fmtDate(p.created)));
+      card.appendChild(meta);
+      if (p.title) card.appendChild(el("div", "ttl", p.title));
+      card.appendChild(el("div", "body", p.body));
+      if (p.body.split("\n").length > 8 || p.body.length > 360) card.appendChild(el("div", "more", "read more →"));
+      if (p.song) card.appendChild(el("div", "tag", "♪ " + p.song.title + (p.song.artist ? " — " + p.song.artist : "")));
+      card.addEventListener("click", () => open(i));
+      grid.appendChild(card);
+    });
+  }
+
+  /* audio (own file first, then iTunes preview like the main page) */
+  const player = new Audio();
+  let playingBtn = null;
+  const stop = () => { player.pause(); if (playingBtn) { playingBtn.closest(".song")?.classList.remove("on"); playingBtn.textContent = "▶"; playingBtn = null; } };
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9À-￿]+/g, " ").trim();
+  async function findPreview(title, artist) {
+    const terms = artist ? [title + " " + artist, title] : [title];
+    for (const country of ["US", "KR", "GB", "FR", "JP"]) {
+      for (const tm of terms) {
+        try {
+          const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=15&country=" + country + "&term=" + encodeURIComponent(tm));
+          if (!r.ok) continue;
+          const d = await r.json();
+          const hit = (d.results || []).find((s) => s.previewUrl && norm(s.trackName).includes(norm(title)));
+          if (hit) return hit.previewUrl;
+        } catch (e) {}
+      }
+    }
+    return null;
+  }
+
+  /* reader */
+  let idx = -1;
+  const reader = $("#reader"), sheet = $("#sheet");
+  function open(i) {
+    if (i < 0 || i >= view.length) return;
+    stop();
+    idx = i;
+    const p = view[i];
+    sheet.className = "sheet " + p.type;
+    sheet.textContent = "";
+    const x = el("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "close"); x.addEventListener("click", close);
+    sheet.appendChild(x);
+    const meta = el("div", "meta"); meta.appendChild(el("b", "", p.type)); meta.appendChild(el("span", "", fmtDate(p.created)));
+    meta.style.paddingRight = "40px";
+    sheet.appendChild(meta);
+    if (p.type === "quote") sheet.appendChild(el("span", "qm", "“"));
+    if (p.title) sheet.appendChild(el("h2", "ttl", p.title));
+    sheet.appendChild(el("div", "body", p.body));
+    sheet.appendChild(el("div", "orn", "✦ ✦ ✦"));
+    if (p.song) {
+      const line = el("div", "song");
+      const pb = el("button", "play", "▶"); pb.type = "button"; pb.setAttribute("aria-label", "play dedicated song");
+      pb.addEventListener("click", async () => {
+        if (playingBtn === pb) { stop(); return; }
+        stop();
+        pb.textContent = "…";
+        const src = p.song.audio || (await findPreview(p.song.title, p.song.artist));
+        if (!src) { pb.textContent = "▶"; toast("no preview found"); return; }
+        player.src = src;
+        try { await player.play(); line.classList.add("on"); pb.textContent = "❚❚"; playingBtn = pb; } catch (e) { pb.textContent = "▶"; }
+      });
+      player.onended = stop;
+      const label = p.song.title + (p.song.artist ? " — " + p.song.artist : "");
+      if (p.song.url) { const a = el("a", "", label); a.href = p.song.url; a.target = "_blank"; a.rel = "noopener"; line.appendChild(a); }
+      else line.appendChild(el("span", "", "♪ " + label));
+      line.appendChild(pb);
+      sheet.appendChild(line);
+    }
+    const act = el("div", "actions");
+    const copy = el("button", "pill", "copy text"); copy.type = "button";
+    copy.addEventListener("click", async () => {
+      const txt = (p.title ? p.title + "\n\n" : "") + p.body + (p.type === "quote" ? "\n— Enji" : "");
+      try { await navigator.clipboard.writeText(txt); toast("copied ♡"); } catch (e) { toast("couldn't copy"); }
+    });
+    act.appendChild(copy);
+    sheet.appendChild(act);
+    const nav = el("div", "nav");
+    const prev = el("button", "pill", "← newer"); prev.type = "button"; if (desc ? i === 0 : i === view.length - 1) prev.disabled = true;
+    const next = el("button", "pill", "older →"); next.type = "button"; if (desc ? i === view.length - 1 : i === 0) next.disabled = true;
+    const step = (d) => open(i + (desc ? d : -d));
+    prev.addEventListener("click", () => step(-1)); next.addEventListener("click", () => step(1));
+    nav.append(prev, next);
+    sheet.appendChild(nav);
+    reader.hidden = false;
+    document.body.style.overflow = "hidden";
+    sheet.scrollTop = 0;
+    x.focus();
+  }
+  function close() { stop(); reader.hidden = true; document.body.style.overflow = ""; idx = -1; }
+  reader.addEventListener("click", (e) => { if (e.target === reader) close(); });
+  addEventListener("keydown", (e) => {
+    if (reader.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") open(idx + (desc ? 1 : -1));
+    else if (e.key === "ArrowLeft") open(idx + (desc ? -1 : 1));
+  });
+  let tt;
+  function toast(m) { document.querySelectorAll(".toast").forEach((n) => n.remove()); const t = el("div", "toast", m); document.body.appendChild(t); clearTimeout(tt); tt = setTimeout(() => t.remove(), 1600); }
+
+  /* controls */
+  $("#tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    render();
+  });
+  $("#sort").addEventListener("click", () => { desc = !desc; $("#sort").textContent = desc ? "newest ↓" : "oldest ↑"; render(); });
+  $("#q").addEventListener("input", (e) => { term = e.target.value; render(); });
+
+  /* load: localStorage (same key as the main page) → posts.json */
+  const set = (arr) => { posts = arr.map(clean).filter(Boolean); counts(); render(); };
+  let local = null;
+  try { const raw = localStorage.getItem(KEY); if (raw !== null) local = JSON.parse(raw); } catch (e) {}
+  if (Array.isArray(local)) set(local);
+  else {
+    render();
+    fetch("posts.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).then((d) => set(Array.isArray(d) ? d : d.posts || [])).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
