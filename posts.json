@@ -49,6 +49,15 @@
         "artist": "Olivia Rodrigo"
       },
       "created": "2026-12-02"
+    },
+    {
+      "type": "quote",
+      "body": "sometimes, we don't really miss the person themselves we miss the version of them that existed in our minds. and perhaps the saddest part of letting go is realizing that what we thought was love may have been nothing more than a beautiful story we kept choosing to believe",
+      "song": {
+        "title": "Kathang Isip",
+        "artist": "Ben&Ben"
+      },
+      "created": "2026-12-02"
     }
   ]
 }
