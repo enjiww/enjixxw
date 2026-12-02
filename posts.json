@@ -40,6 +40,15 @@
         "artist": "beabadoobee"
       },
       "created": "2026-12-01"
+    },
+    {
+      "type": "poem",
+      "body": "patuloy ko na lang ba kakawawain ang sarili ko,\npara lang madama ulit\nang mga halik mo?\nkung bawat sugat ay kapalit ng yakap mo,\nilang piraso pa ba ang mawawala\nsa pagkatao ko?",
+      "song": {
+        "title": "Enough For You",
+        "artist": "Olivia Rodrigo"
+      },
+      "created": "2026-12-02"
     }
   ]
 }
