@@ -58,6 +58,15 @@
         "artist": "Ben&Ben"
       },
       "created": "2026-12-02"
+    },
+    {
+      "type": "poem",
+      "body": "marahil kaya ako takot sa dulo, \nay dahil sa yo ko nakita ang simula, dahil sa unang pagkakataon, \nmay bukas akong kinatatakot na mawala.",
+      "song": {
+        "title": "Tahanan",
+        "artist": "Adie"
+      },
+      "created": "2026-12-03"
     }
   ]
 }
