@@ -67,6 +67,15 @@
         "artist": "Adie"
       },
       "created": "2026-12-03"
+    },
+    {
+      "type": "poem",
+      "body": "i'll think ill just sit with the things i cannot change, \nwith all the words i wish i could rearrange. \nit's not okay, but what can i do?\nsome things i must live through,\neven when i never wanted to.",
+      "song": {
+        "title": "If You're Not The One",
+        "artist": "Daniel Bedingfield"
+      },
+      "created": "2026-12-05"
     }
   ]
 }
