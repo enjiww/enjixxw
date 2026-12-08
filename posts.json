@@ -92,9 +92,13 @@
       "created": "2026-12-06"
     },
     {
-      "type": "quote",
-      "body": "Isjeksksndjdvdh\ni wanbto die so bafnsjshsjdhdjdbdndidhejeueh",
-      "created": "2026-12-07"
+      "type": "poem",
+      "body": "i close my eyes, yet still i see,\nthe very thing that haunts me endlessly.\ni tell myself to let it go,\nbut my mind keeps replaying what i already know.",
+      "song": {
+        "title": "Ceilings",
+        "artist": "Lizzy McAlpine"
+      },
+      "created": "2026-12-08"
     }
   ]
 }
